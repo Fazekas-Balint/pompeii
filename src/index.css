@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* Pompeii — hour-by-hour scroll narrative of 24 August, AD 79.
+     The canvas darkens as the reader scrolls into the eruption. Ash grey
+     deepens to warm near-black; ember red is the single accent, intensifying
+     as the pyroclastic surge advances.
+
+     A live CSS variable `--day-tint` interpolates on scroll — Dawn light →
+     amber noon → ember eruption → ash-night → bone morning. */
+
+  --color-ash:         #1c1917;   /* Base warm near-black */
+  --color-ash-2:       #2a2622;
+  --color-ash-3:       #3a3530;
+  --color-bone:        #e6dfd2;   /* Cream ink */
+  --color-bone-70:     rgb(230 223 210 / 0.70);
+  --color-bone-50:     rgb(230 223 210 / 0.50);
+  --color-bone-30:     rgb(230 223 210 / 0.30);
+  --color-hairline:    rgb(230 223 210 / 0.12);
+
+  --color-ember:       #dc4a2a;    /* Vesuvius accent */
+  --color-ember-deep:  #963320;
+  --color-ember-soft:  #e6a181;
+
+  --color-amber:       #c99e6a;
+  --color-cream:       #f5e9d5;
+
+  --font-serif: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-sans:  "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono:  "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Global tint that GSAP animates on scroll — see App.tsx */
+    background: var(--day-tint, var(--color-ash));
+    transition: background 0.8s ease;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-bone);
+    background: transparent;
+    font-feature-settings: "cv02", "cv03";
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-bone);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--color-bone);
+  }
+}
+
+@layer components {
+  .p-container {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) { .p-container { padding-inline: 3rem; } }
+
+  .p-container-narrow {
+    max-width: 780px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) { .p-container-narrow { padding-inline: 2rem; } }
+
+  .p-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-ember);
+    font-weight: 500;
+  }
+  .p-eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--color-ember);
+  }
+
+  .p-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    background: var(--color-ember);
+    color: var(--color-ash);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .p-btn-primary:hover {
+    background: var(--color-ember-soft);
+    transform: translateY(-1px);
+  }
+
+  .p-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    background: transparent;
+    color: var(--color-bone);
+    border: 1px solid var(--color-bone-30);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .p-btn-ghost:hover {
+    border-color: var(--color-ember);
+    background: rgb(220 74 42 / 0.08);
+  }
+
+  .p-clock {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  .p-hairline {
+    height: 1px;
+    background: var(--color-hairline);
+  }
+
+  .p-warning-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--color-ember);
+    background: rgb(220 74 42 / 0.08);
+    color: var(--color-ember);
+    border-radius: 9999px;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+}
+
+@layer utilities {
+  .p-serif { font-family: var(--font-serif); }
+  .p-mono  { font-family: var(--font-mono); }
+  .p-italic { font-style: italic; }
+
+  .p-typewriter {
+    overflow: hidden;
+    white-space: pre-wrap;
+  }
+}
